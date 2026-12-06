@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giữa Hàng Triệu Ngôi Sao, Anh Chọn Em ✨</title>
+    <!-- Google Fonts: Quicksand & Dancing Script cho nét chữ mềm mại, lãng mạn, Y2K tinh tế -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =====================================================================
+           Y2K PASTEL STARRY NIGHT & 2D CARTOON ROMANTIC STYLING
+           ===================================================================== */
+        :root {
+            --pink-pastel: #ff9ebb;
+            --pink-deep: #ff5d8f;
+            --lavender: #c8b6ff;
+            --sky-pastel: #a2d2ff;
+            --night-top: #120d2b;
+            --night-mid: #24194d;
+            --night-bot: #3d246c;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 55%, var(--night-bot) 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Canvas nền bầu trời triệu ngôi sao, sao băng & cánh hoa rơi */
+        #sky-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Thẻ kính mờ phong cách Y2K Pastel */
+        .glass-y2k {
+            background: rgba(255, 255, 255, 0.11);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 214, 232, 0.38);
+            box-shadow:
+                0 18px 45px rgba(12, 6, 36, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        /* Nút bấm Pastel Y2K */
+        .btn-love {
+            background: linear-gradient(135deg, #ff8fab 0%, #fb6f92 50%, #c8b6ff 100%);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            color: #fff;
+            font-weight: 800;
+            border-radius: 9999px;
+            box-shadow: 0 8px 25px rgba(251, 111, 146, 0.48), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-love:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(255, 143, 171, 0.7);
+        }
+
+        .btn-love:active {
+            transform: scale(0.97);
+        }
+
+        .btn-soft {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(200, 182, 255, 0.65);
+            color: #f8edeb;
+            font-weight: 700;
+            border-radius: 9999px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-soft:hover {
+            background: rgba(255, 255, 255, 0.26);
+            transform: translateY(-2px);
+        }
+
+        /* =====================================================================
+           MÀN HÌNH 1: PHONG THƯ MÀU HỒNG CÓ TRÁI TIM & ANIMATION MỞ THƯ
+           ===================================================================== */
+        .envelope-wrapper {
+            perspective: 1000px;
+            width: 280px;
+            height: 190px;
+            position: relative;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .envelope-body {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #ffc2d1 0%, #ff8fab 100%);
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(255, 117, 143, 0.45);
+            border: 3px solid #ffe5ec;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        /* Nếp gấp phong thư */
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 137px solid #ffb3c6;
+            border-right: 137px solid #ffb3c6;
+            border-bottom: 102px solid #ff8fab;
+            border-top: 85px solid transparent;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 108px solid #ff758f;
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+            z-index: 5;
+        }
+
+        .envelope-letter-card {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 16px;
+            height: 150px;
+            background: #fff9fb;
+            border-radius: 12px;
+            padding: 14px;
+            color: #590d22;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 82px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff4d6d, #c9184a);
+            border: 3px solid #fff0f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 6px 15px rgba(201, 24, 74, 0.5);
+            z-index: 6;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            animation: heartbeat 1.6s infinite;
+        }
+
+        /* Khi mở phong thư */
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-wrapper.opened .envelope-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.3);
+        }
+        .envelope-wrapper.opened .envelope-letter-card {
+            transform: translateY(-78px);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.13); }
+        }
+
+        /* =====================================================================
+           ANIMATION NHÂN VẬT HOẠT HÌNH 2D (CHỚP MẮT, LẮC NHẸ, CẦM TAY)
+           ===================================================================== */
+        @keyframes characterSway {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(1deg); }
+        }
+
+        .char-float {
+            animation: characterSway 3.6s ease-in-out infinite;
+        }
+
+        .char-float-delay {
+            animation: characterSway 3.6s ease-in-out 1.2s infinite;
+        }
+
+        @keyframes eyeBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+        }
+
+        .cartoon-eye {
+            transform-origin: center;
+            animation: eyeBlink 4.2s infinite;
+        }
+
+        /* =====================================================================
+           MÀN HÌNH 3: 5 TẤM THẺ TƯƠNG TÁC LẬT / MỞ LỜI NHẮN
+           ===================================================================== */
+        .story-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(200, 182, 255, 0.12));
+            border: 2px solid rgba(255, 194, 209, 0.45);
+            border-radius: 24px;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card:hover {
+            transform: translateY(-6px);
+            border-color: #ff9ebb;
+            box-shadow: 0 15px 35px rgba(255, 143, 171, 0.35);
+        }
+
+        .story-card.revealed {
+            background: linear-gradient(145deg, rgba(255, 240, 245, 0.94), rgba(243, 232, 255, 0.94));
+            color: #3c096c;
+            border-color: #ffffff;
+            box-shadow: 0 18px 40px rgba(200, 182, 255, 0.45);
+        }
+
+        /* =====================================================================
+           MÀN HÌNH 4: NỐT NHẠC BAY & ÁNH TRĂNG PHẢN CHIẾU MẶT SÔNG
+           ===================================================================== */
+        @keyframes noteFloat {
+            0% { transform: translateY(0) rotate(-8deg) scale(0.8); opacity: 0; }
+            25% { opacity: 1; }
+            100% { transform: translateY(-95px) rotate(14deg) scale(1.15); opacity: 0; }
+        }
+
+        .music-note-anim {
+            animation: noteFloat 3.8s ease-out infinite;
+        }
+
+        @keyframes waterShimmer {
+            0%, 100% { transform: scaleX(1); opacity: 0.55; }
+            50% { transform: scaleX(1.18); opacity: 0.9; }
+        }
+
+        .moon-reflection {
+            transform-origin: center;
+            animation: waterShimmer 3s ease-in-out infinite;
+        }
+
+        /* =====================================================================
+           TRÁI TIM LỚN MÀN HÌNH 5 & TRÁI TIM BAY LÊN
+           ===================================================================== */
+        @keyframes bigHeartPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(255, 93, 143, 0.75)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 34px rgba(255, 179, 198, 1)); }
+        }
+
+        .big-heart-beat {
+            animation: bigHeartPulse 1.8s ease-in-out infinite;
+        }
+
+        .floating-heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatUpHeart linear forwards;
+        }
+
+        @keyframes floatUpHeart {
+            0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-85vh) scale(1.35) rotate(25deg); opacity: 0; }
+        }
+
+        /* Chuyển cảnh mượt mà giữa các màn hình */
+        .screen-section {
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .screen-hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        .screen-visible {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="selection:bg-pink-300 selection:text-purple-950">
+
+    <!-- BẦU TRỜI ĐÊM TRIỆU NGÔI SAO, SAO BĂNG & HOA RƠI (PARALLAX CANVAS) -->
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- THANH ĐIỀU KHIỂN ÂM THANH & TIẾN TRÌNH TINH TẾ Ở GÓC TRÊN -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 md:px-8 py-3 flex items-center justify-between pointer-events-none">
+        <!-- Chỉ báo các chặng câu chuyện -->
+        <div id="nav-dots" class="hidden pointer-events-auto glass-y2k px-3.5 py-2 rounded-full flex items-center gap-2">
+            <button onclick="loveApp.goToScreen(1)" data-dot="1" class="w-2.5 h-2.5 rounded-full bg-pink-300 transition-all" title="Cánh cửa bí mật"></button>
+            <button onclick="loveApp.goToScreen(2)" data-dot="2" class="w-2.5 h-2.5 rounded-full bg-white/35 transition-all" title="Câu chuyện của chúng mình"></button>
+            <button onclick="loveApp.goToScreen(3)" data-dot="3" class="w-2.5 h-2.5 rounded-full bg-white/35 transition-all" title="Những điều anh muốn nói"></button>
+            <button onclick="loveApp.goToScreen(4)" data-dot="4" class="w-2.5 h-2.5 rounded-full bg-white/35 transition-all" title="Bản tình ca dành riêng cho em"></button>
+            <button onclick="loveApp.goToScreen(5)" data-dot="5" class="w-2.5 h-2.5 rounded-full bg-white/35 transition-all" title="Câu hỏi quan trọng nhất"></button>
+        </div>
+
+        <!-- Bộ điều khiển Nhạc Piano Lo-fi & Âm lượng -->
+        <div class="ml-auto pointer-events-auto glass-y2k px-3.5 py-1.5 rounded-full flex items-center gap-2.5">
+            <button id="btn-music-toggle" onclick="loveApp.toggleMusic()" class="flex items-center gap-1.5 text-xs md:text-sm font-bold text-pink-100 hover:text-white">
+                <span id="music-icon">🎵</span>
+                <span id="music-label" class="hidden sm:inline">Nhạc nền: Chờ mở thư</span>
+            </button>
+            <input id="volume-slider" type="range" min="0" max="100" value="65" oninput="loveApp.setVolume(this.value)"
+                   class="w-16 md:w-20 accent-pink-400 cursor-pointer h-1.5 rounded-lg bg-white/25" title="Điều chỉnh âm lượng">
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MÀN HÌNH 1: CÁNH CỬA BÍ MẬT
+         ===================================================================== -->
+    <section id="screen-1" class="screen-section screen-visible relative z-10 min-h-screen flex-col items-center justify-center px-4 py-12 text-center">
+        <div class="max-w-2xl w-full glass-y2k rounded-3xl p-7 md:p-12 relative overflow-hidden">
+            <div class="inline-block px-4 py-1 rounded-full bg-pink-400/25 border border-pink-200/50 text-pink-200 text-xs md:text-sm font-bold tracking-wider mb-5">
+                ✨ GIỮA HÀNG TRIỆU NGÔI SAO, ANH CHỌN EM ✨
+            </div>
+
+            <h1 id="intro-greeting" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-relaxed mb-8 drop-shadow">
+                Xin chào <span class="text-pink-300">cô giáo nhỏ</span>!<br>
+                Hôm nay anh có một món quà đặc biệt dành cho em...
+            </h1>
+
+            <!-- Phong thư màu hồng có trái tim -->
+            <div class="my-8">
+                <div id="secret-envelope" class="envelope-wrapper" onclick="loveApp.openEnvelope()">
+                    <div class="envelope-body"></div>
+                    <div class="envelope-letter-card">
+                        <span class="text-2xl mb-1">💌</span>
+                        <p class="font-handwriting text-2xl font-bold text-pink-600">Gửi cô giáo nhỏ...</p>
+                        <p class="text-xs text-purple-800 font-semibold mt-1">Từ thầy giáo Tin học</p>
+                    </div>
+                    <div class="envelope-pocket"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal">❤️</div>
+                </div>
+            </div>
+
+            <button id="btn-open-letter" onclick="loveApp.openEnvelope()" class="btn-love px-8 py-4 text-base md:text-lg mt-2">
+                💌 MỞ BỨC THƯ
+            </button>
+
+            <p class="text-xs text-purple-200/80 mt-4">
+                (Bật âm thanh để cảm nhận trọn vẹn giai điệu nhé)
+            </p>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MÀN HÌNH 2: CÂU CHUYỆN CỦA CHÚNG MÌNH
+         ===================================================================== -->
+    <section id="screen-2" class="screen-section screen-hidden relative z-10 min-h-screen flex-col items-center justify-center px-4 py-16">
+        <div class="max-w-4xl w-full glass-y2k rounded-3xl p-6 md:p-10 text-center">
+            <div class="text-xs md:text-sm font-extrabold uppercase tracking-widest text-sky-200 mb-2">
+                Chương 1 • Câu Chuyện Của Chúng Mình
+            </div>
+            <h2 class="font-handwriting text-3xl md:text-5xl text-pink-200 mb-6">
+                Khi Những Dòng Code Gặp Trái Tim Ấm Áp
+            </h2>
+
+            <!-- Sân khấu hoạt hình 2D: Thầy giáo Tin học & Cô giáo Tiểu học dưới bầu trời sao -->
+            <div class="relative max-w-xl mx-auto mb-6 bg-gradient-to-b from-indigo-950/60 to-purple-900/40 rounded-3xl p-4 border border-pink-200/30">
+                <svg viewBox="0 0 460 220" class="w-full h-auto overflow-visible">
+                    <defs>
+                        <radialGradient id="softGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ff9ebb" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#ff9ebb" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="230" cy="125" rx="175" ry="85" fill="url(#softGlow)"/>
+
+                    <!-- Những trái tim nhỏ bay giữa hai nhân vật -->
+                    <g class="music-note-anim" style="animation-delay: 0s;">
+                        <text x="218" y="88" font-size="18">💖</text>
+                    </g>
+                    <g class="music-note-anim" style="animation-delay: 1.4s;">
+                        <text x="236" y="72" font-size="14">✨</text>
+                    </g>
+                    <g class="music-note-anim" style="animation-delay: 2.3s;">
+                        <text x="206" y="68" font-size="15">💗</text>
+                    </g>
+
+                    <!-- NHÂN VẬT NAM: GIÁO VIÊN TIN HỌC (Áo sơ mi xanh nhạt, đeo kính, cầm laptop nhỏ) -->
+                    <g class="char-float" transform="translate(115, 38)">
+                        <!-- Tóc nam -->
+                        <path d="M22 48 C18 22, 42 10, 62 12 C82 14, 94 28, 90 48 C84 36, 70 30, 56 32 C40 34, 28 40, 22 48 Z" fill="#2b2d42"/>
+                        <!-- Khuôn mặt -->
+                        <rect x="27" y="34" width="58" height="62" rx="28" fill="#ffe5d9"/>
+                        <!-- Má hồng nhẹ -->
+                        <ellipse cx="38" cy="70" rx="6" ry="3.5" fill="#ff9ebb" opacity="0.55"/>
+                        <ellipse cx="74" cy="70" rx="6" ry="3.5" fill="#ff9ebb" opacity="0.55"/>
+                        <!-- Mắt chớp & Kính cận -->
+                        <g class="cartoon-eye">
+                            <circle cx="43" cy="58" r="4" fill="#2b2d42"/>
+                            <circle cx="69" cy="58" r="4" fill="#2b2d42"/>
+                            <circle cx="44.5" cy="56.5" r="1.3" fill="#fff"/>
+                            <circle cx="70.5" cy="56.5" r="1.3" fill="#fff"/>
+                        </g>
+                        <!-- Gọng kính giáo viên Tin học -->
+                        <rect x="32" y="49" width="21" height="17" rx="5" fill="none" stroke="#3a0ca3" stroke-width="2.4"/>
+                        <rect x="59" y="49" width="21" height="17" rx="5" fill="none" stroke="#3a0ca3" stroke-width="2.4"/>
+                        <line x1="53" y1="57" x2="59" y2="57" stroke="#3a0ca3" stroke-width="2.4"/>
+                        <!-- Nụ cười hiền -->
+                        <path d="M49 76 Q56 83 63 76" fill="none" stroke="#d90429" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Áo sơ mi xanh da trời pastel -->
+                        <path d="M22 104 C22 96, 90 96, 90 104 L96 168 L16 168 Z" fill="#a2d2ff" stroke="#ffffff" stroke-width="2"/>
+                        <!-- Cổ áo sơ mi & cà vạt nhỏ -->
+                        <polygon points="46,98 56,112 66,98" fill="#ffffff"/>
+                        <polygon points="56,108 52,135 56,142 60,135" fill="#5e60ce"/>
+                        <!-- Biểu tượng laptop mini trên tay -->
+                        <rect x="64" y="122" width="38" height="26" rx="4" fill="#e0fbfc" stroke="#3a0ca3" stroke-width="2"/>
+                        <text x="73" y="139" font-size="11" font-weight="bold" fill="#3a0ca3">&lt;/&gt;</text>
+                    </g>
+
+                    <!-- NHÂN VẬT NỮ: CÔ GIÁO TIỂU HỌC (Tóc buộc nơ, áo dài/váy thanh lịch, dịu dàng) -->
+                    <g class="char-float-delay" transform="translate(245, 42)">
+                        <!-- Tóc dài phía sau -->
+                        <path d="M18 52 C12 95, 16 140, 28 152 L84 152 C96 140, 100 95, 94 52 Z" fill="#3d2c2e"/>
+                        <!-- Khuôn mặt -->
+                        <rect x="27" y="34" width="58" height="60" rx="28" fill="#ffe5d9"/>
+                        <!-- Tóc mái & Nơ hồng -->
+                        <path d="M24 52 C26 24, 86 24, 88 52 C74 38, 40 38, 24 52 Z" fill="#3d2c2e"/>
+                        <circle cx="80" cy="30" r="7" fill="#ff8fab"/>
+                        <circle cx="88" cy="34" r="6" fill="#ff5d8f"/>
+                        <!-- Má hồng -->
+                        <ellipse cx="38" cy="68" rx="6.5" ry="3.5" fill="#ff758f" opacity="0.6"/>
+                        <ellipse cx="74" cy="68" rx="6.5" ry="3.5" fill="#ff758f" opacity="0.6"/>
+                        <!-- Mắt long lanh -->
+                        <g class="cartoon-eye">
+                            <circle cx="43" cy="57" r="4.2" fill="#2b2d42"/>
+                            <circle cx="69" cy="57" r="4.2" fill="#2b2d42"/>
+                            <circle cx="44.5" cy="55.5" r="1.5" fill="#fff"/>
+                            <circle cx="70.5" cy="55.5" r="1.5" fill="#fff"/>
+                        </g>
+                        <!-- Nụ cười tỏa nắng -->
+                        <path d="M49 74 Q56 82 63 74" fill="none" stroke="#e63946" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Trang phục cô giáo màu hồng pastel & trắng thanh lịch -->
+                        <path d="M24 100 C24 94, 88 94, 88 100 L96 164 L16 164 Z" fill="#ffc2d1" stroke="#ffffff" stroke-width="2"/>
+                        <path d="M42 96 Q56 112 70 96" fill="#ffffff"/>
+                        <!-- Bông hoa nhỏ cài áo -->
+                        <text x="64" y="122" font-size="15">🌸</text>
+                    </g>
+
+                    <!-- Mặt đất cỏ đêm lấp lánh -->
+                    <ellipse cx="230" cy="206" rx="195" ry="12" fill="rgba(200, 182, 255, 0.25)"/>
+                </svg>
+            </div>
+
+            <!-- Khung chữ đánh máy (Typewriter Effect) -->
+            <div class="bg-black/25 border border-white/15 rounded-2xl p-5 md:p-7 min-h-[155px] flex items-center justify-center mb-6">
+                <p id="typewriter-story" class="text-base sm:text-lg md:text-xl font-semibold text-pink-50 leading-relaxed whitespace-pre-line max-w-2xl"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="btn-skip-typewriter" onclick="loveApp.finishStoryTyping()" class="btn-soft px-5 py-2.5 text-xs md:text-sm">
+                    Hiển thị toàn bộ lời nhắn
+                </button>
+                <button onclick="loveApp.goToScreen(3)" class="btn-love px-7 py-3 text-sm md:text-base">
+                    Tiếp theo: Những điều anh muốn nói ✨
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MÀN HÌNH 3: NHỮNG ĐIỀU ANH MUỐN NÓI (5 TẤM THẺ TƯƠNG TÁC)
+         ===================================================================== -->
+    <section id="screen-3" class="screen-section screen-hidden relative z-10 min-h-screen flex-col items-center justify-center px-4 py-16">
+        <div class="max-w-5xl w-full text-center">
+            <div class="text-xs md:text-sm font-extrabold uppercase tracking-widest text-pink-200 mb-2">
+                Chương 2 • 5 Mảnh Ghép Tâm Tư
+            </div>
+            <h2 class="font-handwriting text-3xl md:text-5xl text-white mb-2">
+                Những Điều Anh Muốn Nói Với Em
+            </h2>
+            <p class="text-sm md:text-base text-purple-200 mb-7">
+                Chạm vào từng tấm thẻ bên dưới để mở từng lời nhắn nhỏ của anh nhé 💌
+            </p>
+
+            <!-- Lưới 5 tấm thẻ tương tác -->
+            <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 mb-8 text-left">
+                <!-- Các thẻ được render tự động từ cấu hình ở cuối file -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="loveApp.goToScreen(2)" class="btn-soft px-5 py-3 text-sm">
+                    ← Quay lại
+                </button>
+                <button onclick="loveApp.revealAllCards()" class="btn-soft px-5 py-3 text-sm">
+                    Mở tất cả 5 thẻ ✨
+                </button>
+                <button onclick="loveApp.goToScreen(4)" class="btn-love px-7 py-3 text-sm md:text-base">
+                    Tiếp theo: Bản tình ca bên sông 🌙
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MÀN HÌNH 4: BẢN TÌNH CA DÀNH RIÊNG CHO EM (CẢNH BỜ SÔNG ÁNH TRĂNG 2D)
+         ===================================================================== -->
+    <section id="screen-4" class="screen-section screen-hidden relative z-10 min-h-screen flex-col items-center justify-center px-4 py-16">
+        <div class="max-w-4xl w-full glass-y2k rounded-3xl p-6 md:p-10 text-center">
+            <div class="text-xs md:text-sm font-extrabold uppercase tracking-widest text-sky-200 mb-2">
+                Chương 3 • Bản Tình Ca Dành Riêng Cho Em
+            </div>
+            <h2 class="font-handwriting text-3xl md:text-5xl text-pink-200 mb-5">
+                Dưới Ánh Trăng Bên Bờ Sông Yên Bình
+            </h2>
+
+            <!-- Khung cảnh hoạt hình 2D: Hai nhân vật ngồi cạnh nhau bên bờ sông, trăng phản chiếu & nốt nhạc bay -->
+            <div class="max-w-2xl mx-auto mb-6 rounded-3xl overflow-hidden border-2 border-purple-200/40 shadow-2xl">
+                <svg viewBox="0 0 600 280" class="w-full h-auto block">
+                    <defs>
+                        <linearGradient id="riverNightSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0f0c29"/>
+                            <stop offset="60%" stop-color="#302b63"/>
+                            <stop offset="100%" stop-color="#4a306d"/>
+                        </linearGradient>
+                        <linearGradient id="riverWater" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1e1b4b"/>
+                            <stop offset="100%" stop-color="#312e81"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Bầu trời đêm -->
+                    <rect width="600" height="185" fill="url(#riverNightSky)"/>
+
+                    <!-- Mặt trăng tròn sáng dịu -->
+                    <circle cx="475" cy="58" r="28" fill="#fff3b0" opacity="0.95"/>
+                    <circle cx="475" cy="58" r="42" fill="#fff3b0" opacity="0.2"/>
+
+                    <!-- Ngôi sao nhỏ trên trời -->
+                    <circle cx="95" cy="40" r="2" fill="#fff"/>
+                    <circle cx="170" cy="65" r="1.8" fill="#ffd6ff"/>
+                    <circle cx="290" cy="35" r="2.2" fill="#fff"/>
+                    <circle cx="370" cy="70" r="1.5" fill="#a2d2ff"/>
+                    <circle cx="545" cy="95" r="2" fill="#fff"/>
+
+                    <!-- Mặt nước sông & ánh trăng phản chiếu lung linh -->
+                    <rect y="180" width="600" height="100" fill="url(#riverWater)"/>
+                    <g class="moon-reflection">
+                        <ellipse cx="475" cy="202" rx="32" ry="4" fill="#fff3b0" opacity="0.7"/>
+                        <ellipse cx="475" cy="216" rx="24" ry="3" fill="#fff3b0" opacity="0.5"/>
+                        <ellipse cx="475" cy="230" rx="16" ry="2.5" fill="#fff3b0" opacity="0.35"/>
+                    </g>
+
+                    <!-- Bờ cỏ & Ghế gỗ bên bờ sông -->
+                    <path d="M0 175 Q180 160 340 195 L340 280 L0 280 Z" fill="#1b1438"/>
+                    <!-- Ghế gỗ -->
+                    <rect x="115" y="168" width="135" height="9" rx="4" fill="#b08968"/>
+                    <rect x="125" y="177" width="8" height="26" fill="#7f5539"/>
+                    <rect x="230" y="177" width="8" height="26" fill="#7f5539"/>
+
+                    <!-- HAI NHÂN VẬT NGỒI CẠNH NHAU NHÌN NHAU MỈM CƯỜI -->
+                    <!-- Thầy giáo Tin học (bên trái, nghiêng đầu nhìn sang phải) -->
+                    <g transform="translate(132, 92)">
+                        <path d="M16 74 L48 74 L54 115 L12 115 Z" fill="#a2d2ff" stroke="#fff" stroke-width="1.5"/>
+                        <circle cx="32" cy="46" r="22" fill="#ffe5d9"/>
+                        <path d="M10 42 C12 20, 52 20, 54 42 C42 32, 22 32, 10 42 Z" fill="#2b2d42"/>
+                        <!-- Kính & Mắt nhìn sang cô giáo -->
+                        <circle cx="38" cy="45" r="6" fill="none" stroke="#3a0ca3" stroke-width="2"/>
+                        <circle cx="40" cy="45" r="2.5" fill="#2b2d42"/>
+                        <path d="M35 56 Q41 61 46 56" fill="none" stroke="#d90429" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Cô giáo Tiểu học (bên phải, nghiêng đầu nhìn sang trái mỉm cười) -->
+                    <g transform="translate(188, 96)">
+                        <path d="M12 42 C8 75, 12 98, 20 105 L46 105 C52 98, 54 75, 50 42 Z" fill="#3d2c2e"/>
+                        <path d="M14 70 L46 70 L52 111 L10 111 Z" fill="#ffc2d1" stroke="#fff" stroke-width="1.5"/>
+                        <circle cx="30" cy="44" r="21" fill="#ffe5d9"/>
+                        <path d="M10 40 C12 20, 48 20, 50 40 C38 30, 22 30, 10 40 Z" fill="#3d2c2e"/>
+                        <circle cx="44" cy="24" r="5" fill="#ff5d8f"/>
+                        <!-- Mắt nhìn sang thầy giáo -->
+                        <circle cx="22" cy="43" r="2.6" fill="#2b2d42"/>
+                        <path d="M18 54 Q23 59 28 54" fill="none" stroke="#e63946" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Những nốt nhạc & trái tim bay lên từ hai người -->
+                    <g class="music-note-anim" style="animation-delay: 0.2s;">
+                        <text x="175" y="92" font-size="20" fill="#ff9ebb">♪</text>
+                    </g>
+                    <g class="music-note-anim" style="animation-delay: 1.5s;">
+                        <text x="205" y="84" font-size="18" fill="#a2d2ff">♫</text>
+                    </g>
+                    <g class="music-note-anim" style="animation-delay: 2.6s;">
+                        <text x="188" y="75" font-size="16">💕</text>
+                    </g>
+                </svg>
+            </div>
+
+            <blockquote class="text-base sm:text-lg md:text-xl font-semibold text-pink-50 leading-relaxed max-w-2xl mx-auto mb-7 italic">
+                “Có những bài học không có trong sách giáo khoa.<br>
+                Có những cảm xúc không thể giải thích bằng công thức.<br>
+                Và có những người xuất hiện khiến một ngày bình thường trở nên đặc biệt.”
+            </blockquote>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="loveApp.goToScreen(3)" class="btn-soft px-5 py-3 text-sm">
+                    ← Quay lại
+                </button>
+                <button onclick="loveApp.goToScreen(5)" class="btn-love px-8 py-3.5 text-sm md:text-base">
+                    Điều quan trọng nhất anh muốn hỏi 💖
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MÀN HÌNH 5: CÂU HỎI QUAN TRỌNG NHẤT
+         ===================================================================== -->
+    <section id="screen-5" class="screen-section screen-hidden relative z-10 min-h-screen flex-col items-center justify-center px-4 py-16 text-center">
+        <div class="max-w-3xl w-full glass-y2k rounded-3xl p-7 md:p-12 relative overflow-hidden">
+            <!-- Trái tim lớn phát sáng ở trung tâm -->
+            <div class="mb-4 flex justify-center">
+                <svg viewBox="0 0 120 110" class="w-24 h-24 md:w-32 md:h-32 big-heart-beat">
+                    <defs>
+                        <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ff8fab"/>
+                            <stop offset="55%" stop-color="#ff4d6d"/>
+                            <stop offset="100%" stop-color="#c8b6ff"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M60 100 C60 100 10 68 10 34 C10 16 24 6 39 6 C49 6 56 12 60 20 C64 12 71 6 81 6 C96 6 110 16 110 34 C110 68 60 100 60 100 Z"
+                          fill="url(#heartGrad)" stroke="#fff0f3" stroke-width="3"/>
+                </svg>
+            </div>
+
+            <div class="text-xs md:text-sm font-extrabold uppercase tracking-widest text-pink-200 mb-3">
+                Giữa Hàng Triệu Ngôi Sao, Anh Chọn Em
+            </div>
+
+            <h2 id="final-question-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-snug mb-8 drop-shadow">
+                “ANH CÓ THỂ XIN MỘT CƠ HỘI ĐỂ TÌM HIỂU EM KHÔNG?”
+            </h2>
+
+            <!-- Hai lựa chọn chân thành, tôn trọng cảm xúc -->
+            <div id="choice-buttons-box" class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="loveApp.chooseYes()" class="btn-love px-9 py-4 text-base md:text-lg w-full sm:w-auto">
+                    ❤️ EM ĐỒNG Ý
+                </button>
+                <button onclick="loveApp.chooseMoreTime()" class="btn-soft px-7 py-4 text-base md:text-lg w-full sm:w-auto">
+                    🌷 CHO EM THÊM THỜI GIAN
+                </button>
+            </div>
+
+            <!-- KẾT QUẢ KHI NHẤN "EM ĐỒNG Ý" -->
+            <div id="response-yes-box" class="hidden mt-6 p-6 rounded-3xl bg-gradient-to-br from-pink-500/30 via-purple-500/25 to-sky-400/25 border-2 border-pink-200/70">
+                <!-- Hoạt hình hai nhân vật nắm tay nhau hạnh phúc -->
+                <div class="max-w-xs mx-auto mb-3">
+                    <svg viewBox="0 0 260 135" class="w-full h-auto">
+                        <text x="118" y="28" font-size="22">💞</text>
+                        <!-- Nhân vật nam bên trái -->
+                        <g transform="translate(42, 24)">
+                            <circle cx="34" cy="30" r="20" fill="#ffe5d9"/>
+                            <path d="M14 26 C16 8, 52 8, 54 26 C42 18, 26 18, 14 26 Z" fill="#2b2d42"/>
+                            <rect x="20" y="23" width="11" height="9" rx="3" fill="none" stroke="#3a0ca3" stroke-width="1.8"/>
+                            <rect x="37" y="23" width="11" height="9" rx="3" fill="none" stroke="#3a0ca3" stroke-width="1.8"/>
+                            <path d="M28 38 Q34 44 40 38" fill="none" stroke="#d90429" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M14 54 L54 54 L58 102 L10 102 Z" fill="#a2d2ff" stroke="#fff" stroke-width="1.5"/>
+                        </g>
+                        <!-- Nhân vật nữ bên phải -->
+                        <g transform="translate(136, 26)">
+                            <path d="M12 28 C8 62, 12 86, 20 94 L48 94 C54 86, 56 62, 52 28 Z" fill="#3d2c2e"/>
+                            <circle cx="32" cy="28" r="19" fill="#ffe5d9"/>
+                            <path d="M13 24 C15 8, 49 8, 51 24 C40 16, 24 16, 13 24 Z" fill="#3d2c2e"/>
+                            <circle cx="46" cy="12" r="5" fill="#ff5d8f"/>
+                            <path d="M26 36 Q32 42 38 36" fill="none" stroke="#e63946" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M14 52 L50 52 L55 100 L9 100 Z" fill="#ffc2d1" stroke="#fff" stroke-width="1.5"/>
+                        </g>
+                        <!-- Hai bàn tay nắm lấy nhau ở giữa -->
+                        <line x1="98" y1="92" x2="146" y2="92" stroke="#ffe5d9" stroke-width="7" stroke-linecap="round"/>
+                        <circle cx="122" cy="92" r="6" fill="#ff4d6d"/>
+                    </svg>
+                </div>
+
+                <h3 class="font-handwriting text-3xl md:text-4xl text-pink-200 mb-2">
+                    Cảm ơn em thật nhiều! 🌸
+                </h3>
+                <p id="yes-message-text" class="text-base md:text-lg font-bold text-white leading-relaxed">
+                    Cảm ơn em vì đã cho anh một cơ hội.<br>
+                    Mong rằng chúng ta sẽ có thật nhiều câu chuyện đẹp phía trước!
+                </p>
+                <button onclick="loveApp.launchHeartFireworks()" class="btn-soft px-5 py-2 text-xs md:text-sm mt-4">
+                    Thả thêm pháo hoa trái tim 🎆
+                </button>
+            </div>
+
+            <!-- KẾT QUẢ KHI NHẤN "CHO EM THÊM THỜI GIAN" -->
+            <div id="response-time-box" class="hidden mt-6 p-6 rounded-3xl bg-white/15 border-2 border-purple-200/60">
+                <div class="text-4xl mb-2">🌷</div>
+                <p id="time-message-text" class="text-base md:text-lg font-bold text-pink-50 leading-relaxed">
+                    Không sao cả, anh tôn trọng cảm xúc của em.<br>
+                    Những điều đẹp đẽ luôn xứng đáng có thời gian để bắt đầu.<br>
+                    Cảm ơn em đã đọc đến đây nhé!
+                </p>
+                <button onclick="loveApp.resetChoice()" class="btn-soft px-5 py-2 text-xs md:text-sm mt-4">
+                    Xem lại hai lựa chọn
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /**
+         * =====================================================================
+         * BẢNG CẤU HÌNH DỄ DÀNG TÙY CHỈNH TÊN NHÂN VẬT, LỜI TỎ TÌNH & NHẠC NỀN
+         * =====================================================================
+         */
+        const LOVE_CONFIG = {
+            boyName: "Thầy giáo Tin học",
+            girlName: "cô giáo nhỏ",
+            // Tùy chọn đường dẫn file MP3 nhạc nền (để trống "" sẽ dùng nhạc Piano Lo-fi tổng hợp mượt mà)
+            customMp3Url: "",
+
+            // Nội dung Màn hình 2 (Hiệu ứng đánh máy)
+            storyText: `Anh là một giáo viên Tin học.\nCông việc của anh thường gắn với máy tính, những dòng code và những thuật toán.\n\nNhưng có một điều mà anh chưa tìm được thuật toán để giải...\n\nĐó là làm thế nào để trái tim một người có thể rung động vì một người khác.`,
+
+            // 5 tấm thẻ ở Màn hình 3
+            cards: [
+                {
+                    icon: "✨",
+                    title: "THẺ 1 – ĐIỀU ĐẶC BIỆT",
+                    text: "Giữa rất nhiều người anh từng gặp, có một người khiến anh muốn tìm hiểu nhiều hơn, muốn quan tâm nhiều hơn và muốn dành thêm thời gian để trò chuyện."
+                },
+                {
+                    icon: "🌸",
+                    title: "THẺ 2 – ĐIỀU ANH NGƯỠNG MỘ",
+                    text: "Anh thích sự dịu dàng của một cô giáo, người có thể mang đến những điều tốt đẹp cho các em nhỏ. Anh nghĩ rằng một người có trái tim ấm áp chắc chắn cũng sẽ mang đến những điều ấm áp cho những người bên cạnh."
+                },
+                {
+                    icon: "💻",
+                    title: "THẺ 3 – ĐIỀU HÀI HƯỚC",
+                    text: "Anh có thể sửa máy tính bị lỗi, sửa một đoạn code sai, thậm chí tìm ra lỗi trong hàng nghìn dòng chương trình... nhưng lại hơi lúng túng khi đứng trước em."
+                },
+                {
+                    icon: "🤍",
+                    title: "THẺ 4 – ĐIỀU CHÂN THÀNH",
+                    text: "Anh không hứa sẽ mang đến cho em một thế giới hoàn hảo. Nhưng anh muốn trở thành một người có thể cùng em chia sẻ những niềm vui, lắng nghe những điều nhỏ bé và đồng hành trong những ngày bình thường nhất."
+                },
+                {
+                    icon: "🌙",
+                    title: "THẺ 5 – ĐIỀU ANH HY VỌNG",
+                    text: "Nếu em cũng cảm thấy thoải mái, anh rất mong chúng ta có cơ hội tìm hiểu nhau nhiều hơn. Không cần vội vàng, chỉ cần bắt đầu bằng sự chân thành."
+                }
+            ]
+        };
+
+        /**
+         * =====================================================================
+         * HỆ THỐNG ÂM THANH PIANO LO-FI & HIỆU ỨNG CẢM XÚC (WEB AUDIO API)
+         * =====================================================================
+         */
+        class RomanticSoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.isPlaying = false;
+                this.volume = 0.65;
+                this.loopTimer = null;
+                this.step = 0;
+                this.mp3Audio = null;
+
+                if (LOVE_CONFIG.customMp3Url) {
+                    this.mp3Audio = new Audio(LOVE_CONFIG.customMp3Url);
+                    this.mp3Audio.loop = true;
+                }
+            }
+
+            initContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                        this.masterGain = this.ctx.createGain();
+                        this.masterGain.gain.setValueAtTime(this.volume * 0.45, this.ctx.currentTime);
+                        this.masterGain.connect(this.ctx.destination);
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            setVolume(valPercent) {
+                this.volume = Math.max(0, Math.min(1, valPercent / 100));
+                if (this.masterGain && this.ctx) {
+                    this.masterGain.gain.setTargetAtTime(this.volume * 0.45, this.ctx.currentTime, 0.05);
+                }
+                if (this.mp3Audio) {
+                    this.mp3Audio.volume = this.volume;
+                }
+            }
+
+            // Nhạc nền Piano Lo-fi hợp âm lãng mạn (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+            startBackgroundMusic() {
+                this.initContext();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+
+                if (this.mp3Audio) {
+                    this.mp3Audio.volume = this.volume;
+                    this.mp3Audio.play().catch(() => {});
+                    return;
+                }
+
+                // Chuỗi nốt Piano êm dịu
+                const progression = [
+                    [349.23, 440.00, 523.25, 659.25], // Fmaj7
+                    [329.63, 392.00, 493.88, 587.33], // Em7
+                    [293.66, 349.23, 440.00, 523.25], // Dm7
+                    [261.63, 329.63, 392.00, 493.88]  // Cmaj7
+                ];
+
+                const playBeat = () => {
+                    if (!this.isPlaying || !this.ctx) return;
+                    const chord = progression[Math.floor(this.step / 4) % progression.length];
+                    const noteFreq = chord[this.step % 4];
+                    this.playPianoNote(noteFreq, 1.6, 0.14);
+
+                    // Nốt trầm ấm ở phách đầu mỗi ô nhịp
+                    if (this.step % 4 === 0) {
+                        this.playPianoNote(chord[0] / 2, 2.6, 0.18);
+                    }
+                    this.step++;
+                };
+
+                playBeat();
+                this.loopTimer = setInterval(playBeat, 680);
+            }
+
+            stopBackgroundMusic() {
+                this.isPlaying = false;
+                if (this.loopTimer) {
+                    clearInterval(this.loopTimer);
+                    this.loopTimer = null;
+                }
+                if (this.mp3Audio) {
+                    this.mp3Audio.pause();
+                }
+            }
+
+            playPianoNote(freq, duration = 1.4, peak = 0.16) {
+                if (!this.ctx || !this.masterGain) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(peak, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+                osc.connect(gain);
+                gain.connect(this.masterGain);
+                osc.start(now);
+                osc.stop(now + duration + 0.05);
+            }
+
+            // Âm thanh mở phong thư dễ thương (hợp âm rải nhẹ lên cao)
+            playEnvelopeOpen() {
+                this.initContext();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((f, idx) => {
+                    setTimeout(() => this.playPianoNote(f, 0.9, 0.22), idx * 95);
+                });
+            }
+
+            // Âm thanh chuông gió lấp lánh khi mở thẻ hoặc xuất hiện trái tim
+            playWindChime() {
+                this.initContext();
+                const chimes = [880, 1174.66, 1318.51, 1567.98];
+                chimes.forEach((f, idx) => {
+                    setTimeout(() => this.playPianoNote(f, 0.75, 0.14), idx * 65);
+                });
+            }
+
+            // Âm thanh pháo hoa ngọt ngào khi nhấn "EM ĐỒNG Ý"
+            playCelebrationFireworks() {
+                this.initContext();
+                const melody = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+                melody.forEach((f, idx) => {
+                    setTimeout(() => this.playPianoNote(f, 1.3, 0.24), idx * 110);
+                });
+            }
+        }
+
+        /**
+         * =====================================================================
+         * HIỆU ỨNG BẦU TRỜI TRIỆU NGÔI SAO, SAO BĂNG & HOA RƠI (CANVAS 2D)
+         * =====================================================================
+         */
+        class StarrySkyCanvas {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.stars = [];
+                this.petals = [];
+                this.shootingStars = [];
+                this.mouseX = 0;
+                this.mouseY = 0;
+
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                window.addEventListener('mousemove', (e) => {
+                    this.mouseX = (e.clientX / window.innerWidth - 0.5) * 20;
+                    this.mouseY = (e.clientY / window.innerHeight - 0.5) * 20;
+                });
+
+                this.animate();
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+                this.createParticles();
+            }
+
+            createParticles() {
+                const starCount = Math.min(180, Math.floor((this.canvas.width * this.canvas.height) / 7500));
+                this.stars = Array.from({ length: starCount }, () => ({
+                    x: Math.random() * this.canvas.width,
+                    y: Math.random() * this.canvas.height,
+                    r: Math.random() * 1.9 + 0.5,
+                    depth: Math.random() * 0.8 + 0.2,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.015 + Math.random() * 0.025
+                }));
+
+                // Cánh hoa hồng pastel nhẹ nhàng rơi
+                this.petals = Array.from({ length: 18 }, () => ({
+                    x: Math.random() * this.canvas.width,
+                    y: Math.random() * this.canvas.height,
+                    size: 5 + Math.random() * 5,
+                    vy: 0.45 + Math.random() * 0.65,
+                    vx: -0.3 + Math.random() * 0.6,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.03
+                }));
+            }
+
+            spawnShootingStar() {
+                if (Math.random() < 0.012 && this.shootingStars.length < 2) {
+                    this.shootingStars.push({
+                        x: Math.random() * this.canvas.width * 0.85,
+                        y: Math.random() * this.canvas.height * 0.35,
+                        vx: 7 + Math.random() * 5,
+                        vy: 3.5 + Math.random() * 2.5,
+                        life: 1
+                    });
+                }
+            }
+
+            animate() {
+                const { ctx, canvas } = this;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // 1. Vẽ triệu ngôi sao lấp lánh với hiệu ứng Parallax
+                this.stars.forEach(s => {
+                    s.phase += s.speed;
+                    const alpha = 0.35 + 0.65 * Math.abs(Math.sin(s.phase));
+                    const px = s.x + this.mouseX * s.depth;
+                    const py = s.y + this.mouseY * s.depth;
+
+                    ctx.beginPath();
+                    ctx.arc(px, py, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 240, 250, ${alpha})`;
+                    ctx.fill();
+                });
+
+                // 2. Vẽ sao băng rơi
+                this.spawnShootingStar();
+                this.shootingStars = this.shootingStars.filter(st => {
+                    st.x += st.vx;
+                    st.y += st.vy;
+                    st.life -= 0.018;
+
+                    const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${st.life})`);
+                    grad.addColorStop(1, 'rgba(255, 194, 209, 0)');
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+                    ctx.stroke();
+
+                    return st.life > 0;
+                });
+
+                // 3. Vẽ cánh hoa pastel bay nhẹ
+                this.petals.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx + Math.sin(p.angle) * 0.3;
+                    p.angle += p.spin;
+
+                    if (p.y > canvas.height + 15) {
+                        p.y = -15;
+                        p.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.fillStyle = 'rgba(255, 179, 198, 0.55)';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        /**
+         * =====================================================================
+         * BỘ ĐIỀU KHIỂN TRẢI NGHIỆM WEBSITE TỎ TÌNH
+         * =====================================================================
+         */
+        class ConfessionExperience {
+            constructor() {
+                this.sound = new RomanticSoundEngine();
+                this.sky = new StarrySkyCanvas('sky-canvas');
+                this.currentScreen = 1;
+                this.typewriterTimer = null;
+                this.storyTyped = false;
+
+                this.applyCustomConfig();
+                this.renderStoryCards();
+            }
+
+            applyCustomConfig() {
+                const greetingEl = document.getElementById('intro-greeting');
+                if (greetingEl) {
+                    greetingEl.innerHTML = `Xin chào <span class="text-pink-300">${LOVE_CONFIG.girlName}</span>!<br>Hôm nay anh có một món quà đặc biệt dành cho em...`;
+                }
+            }
+
+            // Màn hình 1: Mở phong thư màu hồng
+            openEnvelope() {
+                const envelope = document.getElementById('secret-envelope');
+                if (envelope.classList.contains('opened')) return;
+
+                envelope.classList.add('opened');
+                this.sound.playEnvelopeOpen();
+                this.sound.startBackgroundMusic();
+                this.updateMusicUI();
+
+                // Trái tim bay lên từ phong thư
+                this.spawnFloatingHearts(18);
+
+                setTimeout(() => {
+                    document.getElementById('nav-dots').classList.remove('hidden');
+                    this.goToScreen(2);
+                }, 1150);
+            }
+
+            // Chuyển cảnh mượt mà giữa 5 màn hình
+            goToScreen(screenNum) {
+                for (let i = 1; i <= 5; i++) {
+                    const sec = document.getElementById(`screen-${i}`);
+                    if (i === screenNum) {
+                        sec.classList.remove('screen-hidden');
+                        sec.classList.add('screen-visible');
+                    } else {
+                        sec.classList.remove('screen-visible');
+                        sec.classList.add('screen-hidden');
+                    }
+                }
+
+                // Cập nhật chấm tiến trình
+                document.querySelectorAll('[data-dot]').forEach(dot => {
+                    const num = Number(dot.getAttribute('data-dot'));
+                    if (num === screenNum) {
+                        dot.className = 'w-6 h-2.5 rounded-full bg-pink-300 transition-all';
+                    } else {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/60 transition-all';
+                    }
+                });
+
+                this.currentScreen = screenNum;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (screenNum === 2 && !this.storyTyped) {
+                    this.startStoryTypewriter();
+                }
+                if (screenNum === 5) {
+                    this.sound.playWindChime();
+                }
+            }
+
+            // Màn hình 2: Hiệu ứng đánh máy từng ký tự
+            startStoryTypewriter() {
+                const targetEl = document.getElementById('typewriter-story');
+                const fullText = LOVE_CONFIG.storyText;
+                let idx = 0;
+                targetEl.textContent = "";
+
+                if (this.typewriterTimer) clearInterval(this.typewriterTimer);
+                this.typewriterTimer = setInterval(() => {
+                    targetEl.textContent += fullText[idx];
+                    idx++;
+                    if (idx >= fullText.length) {
+                        clearInterval(this.typewriterTimer);
+                        this.storyTyped = true;
+                        document.getElementById('btn-skip-typewriter').classList.add('hidden');
+                    }
+                }, 38);
+            }
+
+            finishStoryTyping() {
+                if (this.typewriterTimer) clearInterval(this.typewriterTimer);
+                document.getElementById('typewriter-story').textContent = LOVE_CONFIG.storyText;
+                this.storyTyped = true;
+                document.getElementById('btn-skip-typewriter').classList.add('hidden');
+            }
+
+            // Màn hình 3: Render 5 tấm thẻ tương tác
+            renderStoryCards() {
+                const grid = document.getElementById('cards-grid');
+                grid.innerHTML = LOVE_CONFIG.cards.map((card, index) => `
+                    <div id="story-card-${index}" onclick="loveApp.toggleCard(${index})"
+                         class="story-card p-6 flex flex-col justify-between min-h-[210px] ${index === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-3xl">${card.icon}</span>
+                                <span id="card-badge-${index}" class="text-xs font-extrabold px-3 py-1 rounded-full bg-white/20 text-pink-100">
+                                    Chạm để mở 💌
+                                </span>
+                            </div>
+                            <h3 class="font-extrabold text-base md:text-lg tracking-wide mb-2">
+                                ${card.title}
+                            </h3>
+                            <p id="card-body-${index}" class="text-sm md:text-base leading-relaxed opacity-80">
+                                Một lời nhắn nhỏ đang chờ em mở ra...
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            toggleCard(index) {
+                const cardEl = document.getElementById(`story-card-${index}`);
+                const bodyEl = document.getElementById(`card-body-${index}`);
+                const badgeEl = document.getElementById(`card-badge-${index}`);
+                const data = LOVE_CONFIG.cards[index];
+
+                if (!cardEl.classList.contains('revealed')) {
+                    cardEl.classList.add('revealed');
+                    bodyEl.textContent = data.text;
+                    bodyEl.classList.remove('opacity-80');
+                    badgeEl.textContent = "Đã mở ✨";
+                    badgeEl.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-pink-200 text-purple-900";
+                    this.sound.playWindChime();
+                    this.spawnFloatingHearts(6);
+                }
+            }
+
+            revealAllCards() {
+                LOVE_CONFIG.cards.forEach((_, idx) => this.toggleCard(idx));
+            }
+
+            // Màn hình 5: Xử lý hai nút lựa chọn
+            chooseYes() {
+                document.getElementById('choice-buttons-box').classList.add('hidden');
+                document.getElementById('response-time-box').classList.add('hidden');
+                document.getElementById('response-yes-box').classList.remove('hidden');
+
+                this.sound.playCelebrationFireworks();
+                this.launchHeartFireworks();
+            }
+
+            chooseMoreTime() {
+                document.getElementById('choice-buttons-box').classList.add('hidden');
+                document.getElementById('response-yes-box').classList.add('hidden');
+                document.getElementById('response-time-box').classList.remove('hidden');
+
+                this.sound.playWindChime();
+            }
+
+            resetChoice() {
+                document.getElementById('response-yes-box').classList.add('hidden');
+                document.getElementById('response-time-box').classList.add('hidden');
+                document.getElementById('choice-buttons-box').classList.remove('hidden');
+            }
+
+            // Hiệu ứng pháo hoa trái tim & hoa bay lên
+            launchHeartFireworks() {
+                this.spawnFloatingHearts(36);
+            }
+
+            spawnFloatingHearts(count = 15) {
+                const icons = ['❤️', '💖', '💗', '🌸', '🌷', '✨', '💕'];
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'floating-heart-particle';
+                    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                    el.style.left = `${5 + Math.random() * 90}vw`;
+                    el.style.bottom = `${-10 + Math.random() * 20}px`;
+                    el.style.fontSize = `${18 + Math.random() * 20}px`;
+                    el.style.animationDuration = `${2.4 + Math.random() * 2.2}s`;
+                    el.style.animationDelay = `${Math.random() * 0.6}s`;
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 4800);
+                }
+            }
+
+            // Điều khiển nhạc nền & âm lượng
+            toggleMusic() {
+                if (this.sound.isPlaying) {
+                    this.sound.stopBackgroundMusic();
+                } else {
+                    this.sound.startBackgroundMusic();
+                }
+                this.updateMusicUI();
+            }
+
+            setVolume(val) {
+                this.sound.setVolume(val);
+            }
+
+            updateMusicUI() {
+                const icon = document.getElementById('music-icon');
+                const label = document.getElementById('music-label');
+                if (this.sound.isPlaying) {
+                    icon.textContent = "🎶";
+                    label.textContent = "Nhạc nền: Đang phát";
+                } else {
+                    icon.textContent = "🔇";
+                    label.textContent = "Nhạc nền: Tắt";
+                }
+            }
+        }
+
+        let loveApp;
+        window.onload = function () {
+            loveApp = new ConfessionExperience();
+        };
+    </script>
+</body>
+</html>
